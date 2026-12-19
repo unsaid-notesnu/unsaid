@@ -1,0 +1,18 @@
+# A daily request, so the free database is not paused for being idle.
+name: Keep alive
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: |
+          node -e "import('./web/config.js').then(async (c) => { const r = await fetch(c.SUPABASE_URL + '/rest/v1/settings?select=id', { headers: { apikey: c.SUPABASE_KEY } }); console.log(r.status); process.exit(r.ok ? 0 : 1); })"

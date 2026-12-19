@@ -1,0 +1,67 @@
+/* The inbox: notes as a stack of sticky cards, plus the hidden pile.
+   Only theme.css variables; the colours are the Board's. */
+.inbox { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; min-width: 0; }
+.inbox .bar { padding-top: 0; flex-wrap: wrap; }
+.inbox .place { text-align: center; margin: 0 auto; max-width: none; font-variant-numeric: tabular-nums; }
+.inbox .hint { text-align: center; margin: 0 auto; max-width: none; }
+
+.carousel { position: relative; padding: var(--space-4) var(--space-5) var(--space-4) var(--space-3); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.carousel .note { user-select: text; -webkit-user-select: text; }
+/* One cell: every card lies on the same spot. */
+.track { display: grid; justify-content: center; }
+.paper { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-2); width: min(26rem, calc(100vw - 4rem)); height: clamp(14rem, 36dvh, 19rem); padding: var(--space-4) var(--space-5) var(--space-3); overflow: hidden; overflow-wrap: anywhere; color: var(--sticky-ink); box-shadow: 1px 2px 6px rgb(0 0 0 / 0.3); transition: transform 0.35s var(--ease), opacity 0.35s; }
+.paper.on { z-index: 3; }
+.paper.next1 { z-index: 2; transform: translate(0.7rem, 0.55rem) rotate(2.5deg); }
+.paper.next2 { z-index: 1; transform: translate(-0.5rem, 0.9rem) rotate(-3deg); }
+.paper.under { opacity: 0; transform: translateY(0.9rem); }
+/* Cards already read wait out of sight at the back (inbox.js swings them there). */
+.paper.gone { z-index: 0; opacity: 0; transform: translate(-0.5rem, 0.9rem) rotate(-3deg); pointer-events: none; }
+.paper-body { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; /* it scrolls by itself, so a sideways swipe must be left to us here too */ padding-bottom: 1.25rem; padding-right: var(--space-1); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--sticky-ink) 35%, transparent) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.25rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.25rem), transparent); }
+.paper:not(.on) .paper-body { overflow: hidden; }
+.paper:not(.on):not(.flying) .paper-body, .paper:not(.on):not(.flying) .paper-foot { visibility: hidden; }
+.paper-body::-webkit-scrollbar { width: 6px; }
+.paper-body::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--sticky-ink) 35%, transparent); border-radius: 3px; }
+.paper-body { display: flex; flex-direction: column; }
+/* Centred when it is short; a long one starts at the top and scrolls. */
+.paper .note { margin: auto 0; max-width: none; font-size: var(--text-lg); } /* one size for every note */
+.paper-foot { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); }
+.paper-foot .small { margin: 0; color: var(--sticky-ink); }
+.paper-foot button.hide-note { flex: none; margin-left: auto; color: var(--sticky-ink); border-color: color-mix(in srgb, var(--sticky-ink) 45%, transparent); }
+.paper-foot button.hide-note:hover { background: rgb(0 0 0 / 0.08); border-color: var(--sticky-ink); }
+/* At the card's right edge, so the name opens leftwards and is not cut off. */
+.paper-foot button.hide-note::after { left: auto; right: 0; translate: 0; }
+/* "Note 3" on the left, the dice on the right, as wide as a card. */
+.stack-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: min(26rem, calc(100vw - 4rem)); margin-inline: auto; }
+.stack-top .place { margin: 0; text-align: left; }
+.stack-top [data-hint]::after { left: auto; right: 0; translate: 0; top: calc(100% + 0.4rem); bottom: auto; }
+/* The card in flight between the stack and the pile. */
+.paper.ghost { position: fixed; z-index: 9; margin: 0; transition: none; pointer-events: none; box-shadow: 2px 4px 10px rgb(0 0 0 / 0.35); }
+.paper:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.c0 { background: var(--sticky-1); }
+.c1 { background: var(--sticky-2); }
+.c2 { background: var(--sticky-3); }
+.c3 { background: var(--sticky-4); }
+.c4 { background: var(--sticky-5); }
+
+/* The hidden pile: a red discard area. */
+.discard { border: 2px dashed var(--bad); border-radius: var(--radius); padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--bad) 8%, transparent); display: flex; flex-direction: column; gap: var(--space-2); max-width: var(--card-width); width: 100%; margin-inline: auto; }
+.discard h2 { margin: 0; font: 600 var(--text-md)/1.3 var(--font-ui); color: var(--bad); }
+.pile-list { list-style: none; margin: 0; padding: var(--space-1); display: flex; flex-wrap: wrap; gap: var(--space-3); min-height: 5.5rem; max-height: 11rem; overflow-y: auto; align-content: flex-start; } /* not centred: that puts the first row out of reach when it scrolls */
+/* A hidden note as a small square of its own colour; "Restore" on hover. */
+button.mini { position: relative; display: block; width: 5rem; height: 5rem; min-height: 0; padding: 0.4rem; border: 0; border-radius: 2px; color: var(--sticky-ink); font: 400 0.625rem/1.3 var(--font-ui); text-align: left; overflow: hidden; box-shadow: 1px 2px 4px rgb(0 0 0 / 0.3); }
+button.mini:hover:not(:disabled) { opacity: 1; }
+.mini-text { display: block; max-height: 100%; overflow: hidden; overflow-wrap: anywhere; }
+.mini-restore { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 0.75); color: #fff; font: 600 0.75rem var(--font-ui); opacity: 0; transition: opacity var(--fast); }
+button.mini:hover .mini-restore, button.mini:focus-visible .mini-restore { opacity: 1; }
+/* No hover on a touch screen, so the word is always there. */
+@media (hover: none) { .mini-restore { inset: auto 0 0 0; padding: 0.2rem; opacity: 1; } }
+
+@media (max-width: 48rem) {
+  .carousel { padding-inline: var(--space-2) var(--space-4); }
+  .inbox .bar button[aria-label$='note'] { min-height: var(--tap); min-width: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper { transition: none !important; }
+}

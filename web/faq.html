@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Static page: no scripts except the theme switch, and no connections. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Questions · Unsaid Notes</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" blocking="render" src="theme.js"></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="./">Unsaid Notes</a>
+    <nav id="nav" class="tabs" aria-label="Main">
+      <a href="./#home">Home</a>
+    </nav>
+    <span class="row">
+      <a href="faq.html" aria-current="page">Questions</a>
+      <button id="theme" type="button" class="switch" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10.2A6 6 0 0 1 5.8 3 6 6 0 1 0 13 10.2z" fill="currentColor"/></svg><span class="knob"></span></button>
+    </span>
+  </header>
+
+  <!-- To add a question: copy one <details> block and edit it. Plain text
+       only, no scripts. The topic picker is a set of radio buttons, so the
+       arrow keys work without any code. Keep answers short and honest.
+       The "Organizer Team" runs the site: say that, "the team" or "we",
+       never "the organizer", and never give a headcount. -->
+  <main class="topics">
+    <fieldset class="topic-list">
+      <legend class="visually-hidden">Topics</legend>
+      <label><input type="radio" name="topic" id="pick-notes" checked autofocus>Notes</label>
+      <label><input type="radio" name="topic" id="pick-account">Your account</label>
+      <label><input type="radio" name="topic" id="pick-kind">Unkind notes</label>
+      <label><input type="radio" name="topic" id="pick-board">Board and feedback</label>
+      <label><input type="radio" name="topic" id="pick-privacy">Privacy</label>
+      <label><input type="radio" name="topic" id="pick-trust">Who runs it</label>
+    </fieldset>
+
+    <section id="notes" class="topic">
+      <h2>Notes</h2>
+      <details name="notes" open><summary>Will anyone know I wrote a note?</summary>
+        <p>Not the person you wrote to, unless you sign it. While writing is open, the team that runs the database could see who wrote to whom (never what). That record is deleted the moment writing closes.</p></details>
+      <details name="notes"><summary>Can the team read my note?</summary>
+        <p>No. The database holds only a sealed copy that opens with the recipient's passphrase. The one trick the team could try is swapping someone's key; comparing key codes in person catches it.</p></details>
+      <details name="notes"><summary>When can I write, and when do notes open?</summary>
+        <p>Signups are open until 27 December at 12:00 IST, when writing opens. Writing closes 31 December at 09:00 IST. Notes unlock for everyone at 11:45 IST on 31 December, and the board goes live at 11:45 IST on 1 January.</p></details>
+      <details name="notes"><summary>Do I have to write to everyone?</summary>
+        <p>No. But your whole division would love it if you tried. Even 10 words can make someone's day.</p></details>
+      <details name="notes"><summary>What should I even write?</summary>
+        <p>Something you actually noticed: a thing they did, a moment you remember, how they made the room feel, something you learned from them. "Thank you for..." is a fine start. The classmate you barely know may need it most.</p></details>
+      <details name="notes"><summary>Can I write to a friend in another division?</summary>
+        <p>Yes. Type at least 3 letters of their name in the search box and press "Search other divisions". You see their name, division and roll number.</p></details>
+      <details name="notes"><summary>Can I edit or delete a note after sending?</summary>
+        <p>No. Notes are final, which is exactly what makes people say what they mean. Read it twice before "Send for good".</p></details>
+      <details name="notes"><summary>Will people see how many notes I got, or wrote?</summary>
+        <p>Received counts are never worked out or shown, so there is no leaderboard to lose. Nobody sees how many notes anyone wrote: there are no badges. Once the board is live, everyone sees class-wide totals, never one person's or one division's.</p></details>
+      <details name="notes"><summary>Will people see who I did not write to?</summary>
+        <p>Classmates cannot. The team could work it out while writing is open; that record is deleted when writing closes.</p></details>
+      <details name="notes"><summary>I got very few notes. Is that bad?</summary>
+        <p>No, and nobody can tell. Build your page, say what you are into, and let people find you.</p></details>
+      <details name="notes"><summary>Can I guess who wrote mine?</summary>
+        <p>You can, but you will probably be wrong, and nobody can confirm it: no sender is stored. Guessing is the quickest way to be unfair to someone. Enjoy the note instead.</p></details>
+    </section>
+
+    <section id="account" class="topic">
+      <h2>Your account</h2>
+      <details name="account" open><summary>Who can join?</summary>
+        <p>Anyone with a verified nirmauni.ac.in Google account whose roll number is in divisions A to E or on the exceptions list. Your name is the one on your Google account.</p></details>
+      <details name="account"><summary>What if I lose my passphrase?</summary>
+        <p>Your notes can never be opened. Nobody can reset it, not even the team. Save it at signup, on paper if you must.</p></details>
+      <details name="account"><summary>Can I choose my own passphrase?</summary>
+        <p>By default the site makes four random words from the EFF large wordlist. You may type your own instead, but it needs at least four words. Either way, write it down.</p></details>
+      <details name="account"><summary>What if I do not sign up in time?</summary>
+        <p>You cannot write or receive, because each note is sealed to a key made at signup. Signing up is a choice to take part, so it closes (27 Dec 12:00 IST) before anyone writes and cannot reopen for one person. The same goes if your roll number is not on the class list. You can still sign in with your student account and look at the board from 1 January, also if you joined but never made your keys. Once you sign in, the Welcome page shows roughly how many have joined in each division, so nudge your friends.</p></details>
+      <details name="account"><summary>What is a key code?</summary>
+        <p>Three words made from someone's public key. Write yours down at signup. While writing, ask a classmate to read theirs and compare it with the one beside their name; a match means the key is theirs. Three words is short, so a determined attacker could craft a match.</p></details>
+      <details name="account"><summary>Should my browser save the passphrase?</summary>
+        <p>No. Clipboard sync and password prompts can copy it to places this site does not control. Paper, or a password manager you chose, is safer.</p></details>
+      <details name="account"><summary>Phone or laptop?</summary>
+        <p>Both work, but please use a laptop if you can. Partly the cryptography: unlocking is slow on purpose, to make guessing painful for attackers, and it is much faster on a laptop. Partly convenience: searching names, writing notes, cropping a photo and building your page are easier with a keyboard and a bigger screen. If your phone cannot finish, or the page closes while unlocking, sign in on a laptop or another device and carry on there.</p></details>
+      <details name="account"><summary>Do I need my passphrase every time?</summary>
+        <p>Yes, to read your notes. Closing the tab forgets your unlocked key.</p></details>
+      <details name="account"><summary>Can I delete my account?</summary>
+        <p>Yes, until notes unlock on 31 December. Press Delete my account on the Sign up screen while signups are open, or at the bottom of the Welcome page after that. Notes addressed to you go with it. Once signups have closed you cannot join again.</p></details>
+      <details name="account"><summary>What if the site is down on reveal day?</summary>
+        <p>Your notes are safe in the database; reveal is a clock check, not a one-time event. Wait a bit and try again, and report it on GitHub. You can download your notes and your page any time before 15 January.</p></details>
+    </section>
+
+    <section id="kind" class="topic">
+      <h2>Unkind notes</h2>
+      <details name="kind" open><summary>I got an unkind note. What can I do?</summary>
+        <p>Hide it and ignore it; it says something about the writer, not you. Do not try to work out who wrote it. If a note makes you feel unsafe, talk to someone you trust, or to the Nirma University Counselling Centre (Institute of Management building, ground floor; <a href="mailto:sapna.bhatt@nirmauni.ac.in">sapna.bhatt@nirmauni.ac.in</a>).</p></details>
+      <details name="kind"><summary>Can I report a note I received?</summary>
+        <p>No. Nobody but you can read it and no sender is stored, so a report button would need one of those broken. We cannot remove notes.</p></details>
+      <details name="kind"><summary>What can be reported?</summary>
+        <p>Anything on the board (a pinned note, quote or photo) and any feedback message.</p></details>
+      <details name="kind"><summary>What happens when I report something?</summary>
+        <p>When three different people report an item it disappears for everyone. The owner is told and can replace it. You can file at most 20 reports.</p></details>
+      <details name="kind"><summary>Is a report anonymous?</summary>
+        <p>To the person reported and the class, yes. To the team, no: the board is the one moderated place, so the team can see who reported what. Reports are deleted 15 January.</p></details>
+      <details name="kind"><summary>Does a report reveal who wrote a pinned note?</summary>
+        <p>No. It only hides the item. Nobody, including the team, can see who wrote a note.</p></details>
+    </section>
+
+    <section id="board" class="topic">
+      <h2>Board and feedback</h2>
+      <details name="board" open><summary>Who can see my page and pinned notes?</summary>
+        <p>Every classmate in all five divisions, and only if you publish. From 1 January, students with a nirmauni.ac.in account who are not taking part can look at the board too (view only). Nobody outside the college can. A pinned note is uploaded as readable text, so pin only what you are happy for them to read.</p></details>
+      <details name="board"><summary>What happens to my photo?</summary>
+        <p>Your browser redraws it at 400 pixels at most before sending, which drops the place, camera and time stored in the original.</p></details>
+      <details name="board"><summary>Where do I leave feedback?</summary>
+        <p>In the Feedback tab once the board is live: one optional message of up to 30 words.</p></details>
+      <details name="board"><summary>Is feedback anonymous?</summary>
+        <p>Yes. It is stored with no name, no time and no link to you; the database only remembers that you have sent one.</p></details>
+      <details name="board"><summary>Who can read it?</summary>
+        <p>Every student who has joined, in all five divisions. Visitors who are not taking part cannot see feedback. Three reports hide a message. The team does not reply on the site; a question may get an answer on Instagram from the project's account.</p></details>
+    </section>
+
+    <section id="privacy" class="topic">
+      <h2>Privacy</h2>
+      <details name="privacy" open><summary>What is stored about me?</summary>
+        <p>Name, email, roll number, division, the day you joined, your public key and its key code, your private key locked by your passphrase, and how many notes you wrote. The team can read all of it. Classmates in your division can read your name, roll number, public key, key code and the day you joined. A roll number plus @nirmauni.ac.in is an email address, so anyone who searches your name sees your name, division and roll number. <a href="https://github.com/unsaid-notesnu/unsaid/blob/main/docs/PRIVACY.md" rel="noreferrer">The full table</a></p></details>
+      <details name="privacy"><summary>What could the team still do?</summary>
+        <p>There is no admin screen, but with the database and code the team could count notes waiting for each person, guess passphrases, change or delete any row including the schedule, swap a key (key codes catch it) or change the site's code (file hashes catch it).</p></details>
+      <details name="privacy"><summary>Is my anonymity perfect?</summary>
+        <p>No, and we would rather say so. When only a few notes are waiting, as at the very start, a sender is narrowed a lot. Database logs and backups may keep write order, and what you write can identify you.</p></details>
+      <details name="privacy"><summary>Can people outside the college see anything?</summary>
+        <p>Not names, pages, notes or feedback. Before every request the database checks for a verified student nirmauni.ac.in account and refuses anyone else. Without signing in, you can read only the schedule dates and the total number of people who have joined. The code is public too, including which roll number ranges can join, and so is the list of public keys (random IDs, no names). It cannot stop a student from sharing a screenshot of the board.</p></details>
+      <details name="privacy"><summary>Does the site track me?</summary>
+        <p>No analytics, ads, third-party scripts or IP logging in our code. Supabase and GitHub keep their own records, including IP addresses.</p></details>
+      <details name="privacy"><summary>What is kept on my device?</summary>
+        <p>Your own public key and member ID (to warn you if either changes), your sign-in for the open tab, and the word "dark" if you switched to dark mode.</p></details>
+      <details name="privacy"><summary>What happens on 15 January?</summary>
+        <p>A scheduled job deletes the database data, including feedback and reports. Supabase's own logs and backups are outside it, and keys.json (random IDs and public keys) stays in code history. Download your notes first, or the PDF of your page and notes, offered after you save your page. Hidden notes stay out of the PDF unless you tick the box to include them.</p></details>
+    </section>
+
+    <section id="trust" class="topic">
+      <h2>Who runs it</h2>
+      <details name="trust" open><summary>Who runs this?</summary>
+        <p>The Organizer Team, who chose not to be named. The site asks you to trust the code, not a person.</p></details>
+      <details name="trust"><summary>Why did you build it?</summary>
+        <p>Too many people go unappreciated. We are around each other all day and still more cut off than we admit: social media sets up false expectations, puts distance between us and crowds out plain conversation. This is a small campaign against that. A note lets someone feel properly appreciated for once, and leaving your name off makes it easier to write. The real aim is what comes after: that people talk about it, and to each other. Our batch's freshers' introduction did not really match expectations either, so it doubles as a second go.</p></details>
+      <details name="trust"><summary>Why only CSE '29, divisions A to E?</summary>
+        <p>It started for our own batch, whose freshers' introduction did not really match expectations. Maintaining and organising it for many more people takes resources and proper management, so this round stays small, and CSE students can read the code, vouch for it and build on it. Other Nirma students can look at the board from 1 January, but cannot write or receive notes. If it goes well, we hope it becomes a yearly tradition. Want one for your own batch, club or college? The code is open: use it and run your own. <a href="https://github.com/unsaid-notesnu/unsaid#run-one-for-your-own-group" rel="noreferrer">What to change</a></p></details>
+      <details name="trust"><summary>How is this different from NGL?</summary>
+        <p>With NGL you post a link, and anyone who has it can send you something, at any time. This is a one-off event, not an app to keep checking: only signed-up classmates can write, one note to each person, and everyone's notes open together on 31 December.</p></details>
+      <details name="trust"><summary>What does the team promise?</summary>
+        <p>Not to try to read notes, work out who wrote what, look at anyone's data beyond what running the site needs, or share what they can see. That is a promise, not a protection; the design tries not to rely on it.</p></details>
+      <details name="trust"><summary>Will there be a next batch?</summary>
+        <p>We would like it to become a yearly tradition, so more people get the point of it, handed on as an open source project. That depends on how this one goes; it is a hope, not a plan.</p></details>
+      <details name="trust"><summary>How can I check the code?</summary>
+        <p>Read it: plain JavaScript and SQL. Then run npm test, break a rule on purpose and see which test fails. <a href="https://github.com/unsaid-notesnu/unsaid" rel="noreferrer">The repository</a></p></details>
+      <details name="trust"><summary>How do I know the site runs that code?</summary>
+        <p>Each deploy publishes hashes.txt; docs/HOW-TO-VERIFY.md shows how to compare it with what the site serves. The network tab shows a sent note is a recipient ID and unreadable bytes.</p></details>
+      <details name="trust"><summary>How do I contact the team?</summary>
+        <p>Once you have joined, "Report a problem" at the bottom of your signed-in screens (not Home) sends a short note with no name on it, so you get no reply. Anyone can also open a GitHub issue. Issues are public, so never post your name, roll number, email, passphrase or a note. For security problems use private vulnerability reporting. To get a reply without posting in public, message <a href="https://www.instagram.com/unsaid.notesnu/" rel="noreferrer">@unsaid.notesnu on Instagram</a>; the team then sees your account. <a href="https://github.com/unsaid-notesnu/unsaid/issues/new/choose" rel="noreferrer">Open an issue</a></p></details>
+    </section>
+  </main>
+</body>
+</html>

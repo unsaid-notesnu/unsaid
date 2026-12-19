@@ -1,0 +1,9 @@
+{
+  "divisions": [
+    { "id": "A", "rollFrom": "25BCE001", "rollTo": "25BCE077" },
+    { "id": "B", "rollFrom": "25BCE078", "rollTo": "25BCE153" },
+    { "id": "C", "rollFrom": "25BCE154", "rollTo": "25BCE231" },
+    { "id": "D", "rollFrom": "25BCE232", "rollTo": "25BCE308" },
+    { "id": "E", "rollFrom": "25BCE309", "rollTo": "25BCE383" }
+  ]
+}

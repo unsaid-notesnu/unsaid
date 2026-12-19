@@ -1,0 +1,33 @@
+# Publishes web/ with no build step (only libsodium is copied in), with a hash
+# of each file.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows starting a deploy by hand from the Actions tab
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run vendor
+      - run: if [ -f keys.json ]; then cp keys.json web/; fi
+      - name: Hash published files
+        working-directory: web
+        run: find . -type f ! -name '.*' ! -name hashes.txt | sort | xargs sha256sum | tee hashes.txt
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: web
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

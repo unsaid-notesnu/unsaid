@@ -1,0 +1,17 @@
+{
+  "name": "unsaid-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "dev": "node tests/dev-server.js",
+    "vendor": "node tools/vendor.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "libsodium-wrappers-sumo": "0.8.4"
+  }
+}

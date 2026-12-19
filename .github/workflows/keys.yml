@@ -1,0 +1,40 @@
+# Publishes keys.json once writing opens, commits it and redeploys the site.
+# Without that file nobody can send, so it runs every ten minutes for as long as
+# writing is open: a run GitHub skips, or a deploy that fails, is picked up by
+# the next one. The list itself is written once and never replaced.
+name: Publish keys
+on:
+  schedule:
+    - cron: '*/10 * 27-30 12 *' # UTC; writing opens 06:30 UTC on 27 December
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: keys
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: node tools/keys.js
+      - name: Commit
+        run: |
+          [ -f keys.json ] || exit 0
+          git add keys.json
+          git diff --cached --quiet && exit 0
+          git config user.name "Unsaid Notes"
+          git config user.email "370453112+unsaid-notesnu@users.noreply.github.com"
+          git commit -m "Freeze public keys"
+          git push
+      # A push made by a workflow does not start other workflows by itself.
+      - name: Deploy until the site serves the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f keys.json ] || exit 0
+          site="https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}"
+          curl -sf "$site/keys.json" | cmp -s - keys.json && exit 0
+          gh workflow run deploy.yml

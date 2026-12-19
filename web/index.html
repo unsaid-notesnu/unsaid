@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <!-- The browser blocks every script and connection not listed here.
+       'wasm-unsafe-eval' lets libsodium run as WebAssembly. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://iswcvookemlauncfldwm.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Unsaid Notes</title>
+  <!-- What a shared link shows. -->
+  <meta name="description" content="Tell a classmate what you appreciate about them. Anonymous notes, all opened together on 31 December.">
+  <meta property="og:title" content="Let someone know they're appreciated.">
+  <meta property="og:description" content="Tell a classmate what you appreciate about them. Anonymous notes, all opened together on 31 December.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mypage.css">
+  <link rel="stylesheet" href="inbox.css">
+  <link rel="stylesheet" href="feedback.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="vendor/libsodium-sumo.js"></script>
+  <script defer src="vendor/libsodium-wrappers.js"></script>
+  <script type="module" blocking="render" src="theme.js"></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="landing.js"></script>
+  <script type="module" src="total.js"></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="./">Unsaid Notes</a>
+    <nav id="nav" class="tabs" aria-label="Main"></nav>
+    <span class="row">
+      <a href="faq.html">Questions</a>
+      <button id="theme" type="button" class="switch" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10.2A6 6 0 0 1 5.8 3 6 6 0 1 0 13 10.2z" fill="currentColor"/></svg><span class="knob"></span></button>
+      <button id="sign-in" type="button" class="text" hidden>Sign in</button>
+      <button id="sign-out" type="button" class="text" hidden>Sign out</button>
+    </span>
+  </header>
+
+  <p id="status" role="status"></p>
+  <p id="report-link" hidden><a href="https://github.com/unsaid-notesnu/unsaid/issues/new/choose" rel="noreferrer">Report a problem</a></p>
+
+  <!-- Four panels, each one screen. Words with data-tip open a pop-up (tips.js).
+       A limit on privacy is always written out, never only in a pop-up. -->
+  <main id="landing">
+    <div id="panels" class="tabs" aria-label="About this site">
+      <button type="button" data-panel="home">Welcome</button>
+      <button type="button" data-panel="try">Under the hood</button>
+      <button type="button" data-panel="stages">How it goes</button>
+      <button type="button" data-panel="private">Privacy</button>
+    </div>
+
+    <section id="home" class="panel">
+      <div class="welcome">
+      <div class="intro">
+      <h1>Let someone know they're appreciated.</h1>
+      <p class="lead">We see each other every day and still feel far apart. Tell anyone in your batch what you appreciate about them: one anonymous note each, <button type="button" class="tip" data-tip="Your browser locks the note with a key only they can use, before it leaves your device. Press &quot;Under the hood&quot; to watch it happen." data-stored="Unreadable bytes and who they are for. No sender, date or time.">sealed</button> until 31 December, when they all open together.</p>
+      <p class="who-for"><strong>Why only CSE '29, divisions A to E?</strong> It began with one batch whose freshers' introduction did not really match expectations, and running it well for more people takes resources. CSE students can <button type="button" class="tip" data-tip="Fine, AI can read it perfectly well. But CSE students feel better doing it themselves, and let them have this one, the career scope is rough enough already.">read the code</button>, vouch for it and build on it. <a href="https://github.com/unsaid-notesnu/unsaid#run-one-for-your-own-group" rel="noreferrer">Want one for your own group? Use the code.</a></p>
+      <p id="in-app" class="late" hidden>Google sign-in often fails inside another app's browser. Open this page in Chrome or Safari first.</p>
+      <p id="late" class="late" hidden></p>
+      <p id="hero"><button id="sign-in-hero" type="button" class="big">Sign in with your college account</button></p>
+      </div>
+      <div class="look">
+      <h2 id="explore-title">Look around first</h2>
+      <ul class="explore" aria-labelledby="explore-title">
+        <li><a href="demo.html"><b>See the screens</b><span>Pictures of what it will look like</span></a></li>
+        <li><button type="button" data-go="try"><b>See it working</b><span>Seal a note here, nothing is sent</span></button></li>
+        <li><button type="button" data-go="stages"><b>How it goes</b><span>Where we are now, and every date</span></button></li>
+        <li><button type="button" data-go="private"><b>Privacy</b><span>Who can see what, and the limits</span></button></li>
+        <li><a href="faq.html"><b>Questions</b><span>Short, plain answers</span></a></li>
+        <li><a href="https://github.com/unsaid-notesnu/unsaid" rel="noreferrer"><b>Read the code</b><span>All of it is public, on GitHub</span></a></li>
+      </ul>
+      </div>
+      <div class="clock">
+      <p id="now-line" class="now-line"></p>
+      <div id="timer" class="timer" role="timer" aria-live="off" aria-atomic="true">
+        <span><b id="t-days">0</b> days</span>
+        <span><b id="t-hours">00</b> hours</span>
+        <span><b id="t-minutes">00</b> min</span>
+        <span><b id="t-seconds">00</b> sec</span>
+        <span id="t-next"></span>
+      </div>
+      <p id="stage-change" class="visually-hidden" aria-live="polite"></p>
+      <p id="joined-total" class="now-line" role="status" hidden></p>
+      <p id="joined-divisions" class="small" hidden></p>
+      </div>
+      <p id="scope" class="scope">Sign up before <strong>27 December, 12:00 IST</strong>, or nobody can write to you.</p>
+      <p id="leave" class="scope" hidden></p>
+      </div>
+    </section>
+
+    <section id="try" class="panel" hidden>
+      <div class="tech">
+        <div class="demo">
+          <div>
+            <h2><label for="demo-text">Try it: write a note</label></h2>
+            <textarea id="demo-text" rows="4" maxlength="400" placeholder="You explained that lab to me twice and never made me feel slow."></textarea>
+            <p class="row"><button id="seal" type="button" disabled>Seal it</button>
+              <button type="button" class="tip" data-tip="This is the same code that seals real notes, with a throwaway key made when this page opened. What you type here is not sent anywhere.">Is this real?</button></p>
+          </div>
+          <div>
+            <h2>What our database would hold</h2>
+            <p id="sealed" class="sealed" aria-live="polite">Nothing yet.</p>
+            <p><button id="open" type="button" class="quiet" hidden>Open it as the recipient</button></p>
+            <p id="opened" class="opened" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <section>
+          <h2>User guide</h2>
+          <ol class="guide">
+            <li><b>Sign in</b> with your nirmauni.ac.in account. Signups are open right now.</li>
+            <li><b>Save your passphrase</b>, four words, and write down your three-word key code. Nobody can reset the passphrase.</li>
+            <li><b>Write</b> from 27 Dec, 12:00 IST. Swipe through your division, or search a name to find a friend in another. One note each, final.</li>
+            <li><b>Read</b> from 31 Dec, 11:45 IST: unlock with your passphrase, hide any note, and pin up to 5 to your page with a photo and quote.</li>
+            <li><b>Browse the board</b> from 1 Jan, 11:45 IST, and leave anonymous feedback.</li>
+            <li><b>Download your notes</b> before everything is deleted on 15 Jan, 00:00 IST.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>How it fits together</h2>
+          <p class="small">How a note travels from your browser to the database and back. Open it to read it at full size.</p>
+          <a class="diagram" href="architecture.svg" target="_blank" rel="noreferrer"><img src="architecture.svg" width="2600" height="1400" alt="Architecture diagram: the screens in your browser, the sealing code, and the database tables, functions and timed jobs."></a>
+        </section>
+      </div>
+    </section>
+
+    <section id="stages" class="panel" hidden>
+      <p id="stage-now" class="now-line"></p>
+      <ol id="phases" class="phases">
+        <li class="upcoming"><span class="marker"></span><div class="stage-box"><span class="state">Next</span>
+          <time datetime="2026-12-19T19:00+05:30">Until 27 Dec, 12:00 IST</time>
+          <h3><button type="button" class="tip" data-tip="Your browser makes your keys. You get four random words that unlock them, and a three-word key code to write down." data-stored="Your name, email, roll number, public key, and your private key locked by the passphrase. Never the passphrase.">Signups open</button></h3>
+          <p>Save your passphrase.</p>
+          <p class="stage-left"></p></div></li>
+        <li class="upcoming"><span class="marker"></span><div class="stage-box"><span class="state">Later</span>
+          <time datetime="2026-12-27T12:00+05:30">27 Dec, 12:00 IST</time>
+          <h3><button type="button" class="tip" data-tip="Signups close and everyone's keys are frozen in a public file. Your division is listed first, and a search finds friends in the others." data-stored="Sealed notes, and who you have written to, until writing closes.">Writing opens</button></h3>
+          <p>Signups close. One note per person, final.</p>
+          <p class="stage-left"></p></div></li>
+        <li class="upcoming"><span class="marker"></span><div class="stage-box"><span class="state">Later</span>
+          <time datetime="2026-12-31T09:00+05:30">31 Dec, 09:00 IST</time>
+          <h3><button type="button" class="tip" data-tip="The record of who wrote to whom is deleted by a scheduled job. Nobody has to press anything." data-stored="Sealed notes with no sender.">Writing closes</button></h3>
+          <p>Who wrote to whom is deleted.</p>
+          <p class="stage-left"></p></div></li>
+        <li class="upcoming"><span class="marker"></span><div class="stage-box"><span class="state">Later</span>
+          <time datetime="2026-12-31T11:45+05:30">31 Dec, 11:45 IST</time>
+          <h3><button type="button" class="tip" data-tip="Every inbox opens at the same moment. The database refuses to hand out a note before it, whatever your phone's clock says. Your browser opens your notes with your passphrase.">Notes unlock</button></h3>
+          <p>Read them, pin up to 5.</p>
+          <p class="stage-left"></p></div></li>
+        <li class="upcoming"><span class="marker"></span><div class="stage-box"><span class="state">Later</span>
+          <time datetime="2027-01-01T11:45+05:30">1 Jan, 11:45 IST</time>
+          <h3><button type="button" class="tip" data-tip="Each page has a photo, a quote and the notes its owner pinned. Every classmate, in all divisions, sees it, and so can students not taking part (view only). You can also leave anonymous feedback." data-stored="Pinned notes as readable text. Everything else stays sealed.">The board goes live</button></h3>
+          <p>See the class's pages.</p>
+          <p class="stage-left"></p></div></li>
+        <li class="upcoming"><span class="marker"></span><div class="stage-box"><span class="state">Later</span>
+          <time datetime="2027-01-15T00:00+05:30">15 Jan, 00:00 IST</time>
+          <h3><button type="button" class="tip" data-tip="A scheduled job deletes the data. Supabase's own logs and backups are outside that job, and the public keys stay in the code history.">Everything is deleted</button></h3>
+          <p>Download your notes first.</p>
+          <p class="stage-left"></p></div></li>
+      </ol>
+      <p class="small">All times are IST.</p>
+    </section>
+
+    <section id="private" class="panel" hidden>
+      <div class="privacy">
+        <div class="who-wrap">
+          <table class="who">
+            <caption>Who can see what</caption>
+            <thead><tr><th scope="col"></th><th scope="col">You</th><th scope="col">Classmates</th><th scope="col">Team</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">What a note to you says</th><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td></tr>
+            <tr><th scope="row">Who sent a note</th><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="some"><span aria-hidden="true">~</span><span class="visually-hidden">Partly</span> <small>only while writing is open, and only who, not what</small></td></tr>
+            <tr><th scope="row">When a note was sent</th><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td></tr>
+            <tr><th scope="row">Your passphrase</th><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td></tr>
+            <tr><th scope="row">Your name, division and roll number</th><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Your email</th><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Notes you pin (as readable text; students not taking part can look at the board too)</th><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Who reported something on the board</th><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td><td class="no"><span class="cross" aria-hidden="true"></span><span class="visually-hidden">No</span></td><td class="yes"><span class="tick" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="check">
+          <h2>Don't take our word for it. Read the code.</h2>
+          <p>Every claim on this page points to a file and a test in the code, and the code is small and written to be read. Open it yourself, or paste it into an AI and ask it to look for anything that breaks these promises. Check that notes have no sender column, that the passphrase never leaves the browser, and that the database refuses to hand out a note early.</p>
+          <p>If you find a problem, open an issue and say what you found. If you checked and it holds up, say that too: a short comment on what you read and what you found is what lets your classmates trust this. Comments on GitHub are public under your GitHub name.</p>
+          <p class="row cta-row"><a href="https://github.com/unsaid-notesnu/unsaid" rel="noreferrer">Read the code</a> <a href="https://github.com/unsaid-notesnu/unsaid/issues/new/choose" rel="noreferrer">Leave your findings</a></p>
+        </aside>
+        <div class="two">
+        <div>
+          <h3>Protected</h3>
+          <ul>
+            <li>Nobody <button type="button" class="tip" data-tip="Before every request, the database checks for a verified student nirmauni.ac.in account and refuses anyone else: supabase/migrations/0002_access.sql, tested in tests/guest.test.js. Without signing in, only the dates, the total number who have joined and the list of public keys (random IDs, no names) can be read.">outside the college</button> gets in.</li>
+            <li>Only the person you wrote to can <button type="button" class="tip" data-tip="Notes are sealed in web/crypto/crypto.js. A test checks that only the right private key opens one: tests/crypto.test.js.">open a note</button>.</li>
+            <li>Stored with <button type="button" class="tip" data-tip="The notes table has no such columns: supabase/migrations/0001_tables.sql. Add one and tests/anonymity.test.js fails." data-stored="A random ID, who it is for, the sealed bytes, and whether they hid it.">no sender, date or time</button>.</li>
+            <li>Nobody can fetch a note <button type="button" class="tip" data-tip="The database itself checks the time on every read, not this page: supabase/migrations/0002_access.sql, tested in tests/access.test.js.">before notes unlock</button>.</li>
+            <li>Your passphrase <button type="button" class="tip" data-tip="Signup uploads only what web/signup.js lists. tests/signup.test.js checks the passphrase is not in it. You can also watch your browser's network tab." data-stored="Your private key, locked. Four random words make guessing very slow.">never leaves your browser</button>. Lose it and your notes stay locked for good.</li>
+            <li>No received counts shown, no ads, no analytics.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not protected</h3>
+          <ul>
+            <li>While writing is open, whoever runs the database can see who wrote to whom, not what.</li>
+            <li>Someone who watches the database as notes arrive, or compares copies taken between sends, can match a note to its sender.</li>
+            <li>Whoever runs the database could swap a classmate's key while writing is open and read the notes sealed to it. Comparing the key code next to their name with the code they wrote down at signup catches this.</li>
+            <li>Pinned notes are uploaded as readable text. On the board, the team can see who reported what.</li>
+            <li>The services we use log sign-ins and IP addresses.</li>
+            <li>Signatures and pinned text are not checked: a determined person could fake either.</li>
+            <li>An unkind note cannot be traced or removed. You can hide it.</li>
+            <li>Your words can give you away, and you trust this site to run the code we publish (<a href="faq.html">how to check</a>).</li>
+          </ul>
+        </div>
+      </div>
+    
+      </div>
+    </section>
+
+    <nav class="foot small" aria-label="More">
+      <span><a href="https://github.com/unsaid-notesnu/unsaid" rel="noreferrer">Read the code</a></span>
+      <span><a href="https://github.com/unsaid-notesnu/unsaid/issues/new/choose" rel="noreferrer">Report a problem</a></span>
+      <span><a href="https://www.instagram.com/unsaid.notesnu/" rel="noreferrer">Instagram</a></span>
+      <span class="keys-hint">← → to look around</span>
+    </nav>
+  </main>
+
+  <main id="member" hidden>
+    <div id="key-warning" class="warning" role="alert" hidden>
+      <p id="key-changed-open"><strong>Your key has changed</strong> since this device last saw it. If you made a new passphrase on another device, that explains it. If not, tell the team, and do not rely on notes being private.</p>
+      <p id="key-changed-frozen" hidden><strong>Your key has changed</strong> since this device last saw it. Keys cannot change after writing opens, so the database was changed. Tell the team and your classmates, and do not rely on notes to you being private.</p>
+      <button id="accept-key" type="button" class="quiet">I changed it myself</button>
+    </div>
+    <p id="published-warning" class="warning" role="alert" hidden><strong>Your key does not match the published list.</strong> Classmates cannot seal notes to you safely. Tell the team.</p>
+    <div id="signup" hidden>
+    <ol id="steps" class="steps" aria-label="Signup steps">
+      <li data-step="choose">Passphrase</li>
+      <li data-step="confirm">Type it back</li>
+      <li data-step="done">Write it down</li>
+    </ol>
+
+    <div id="step-choose" hidden>
+      <h2><label for="passphrase">Save these four words</label></h2>
+      <p>You need them on <strong>31 December</strong> to open your notes. Write them on paper, or keep them in a password manager. <button type="button" class="tip" data-tip="They lock your private key before it leaves this browser, so nobody can reset them for you. Keep a copy on paper or in a password manager. You can type your own instead, but random words are much harder to guess." data-stored="Your private key, locked. Not these words.">Nobody can reset them.</button></p>
+      <input id="passphrase" class="words" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <p class="row">
+        <button id="next" type="button">I have saved them</button>
+        <button id="copy" type="button" class="quiet">Copy</button>
+        <button id="another" type="button" class="quiet">Other words</button>
+      </p>
+      <p id="choose-error" role="alert"></p>
+    </div>
+
+    <div id="step-confirm" hidden>
+      <h2><label for="retype">Type them back</label></h2>
+      <p>Capitals, spaces and hyphens do not matter.</p>
+      <input id="retype" class="words" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <p class="row">
+        <button id="create" type="button">Create my keys</button>
+        <button id="back" type="button" class="quiet">Back</button>
+        <button type="button" class="tip" data-tip="This browser makes a pair of keys. Classmates seal notes with the public one. The private one opens them, and is locked with your passphrase before it is uploaded." data-stored="The public key, and the locked private key.">What happens?</button>
+      </p>
+      <p id="confirm-error" role="alert"></p>
+    </div>
+
+    <div id="step-done" hidden>
+      <h2>Your keys are ready</h2>
+      <p>Write down your <button type="button" class="tip" data-tip="Three words made from your key. Classmates see a code next to your name while writing. If it differs from the one you wrote down, someone swapped your key and notes to you are not safe.">key code</button>:</p>
+      <p id="key-code" class="words"></p>
+      <label class="row"><input id="written-down" type="checkbox"> I have written down my key code</label>
+      <p><button id="finish" type="button" disabled>Continue</button></p>
+    </div>
+
+    <div id="step-joined" hidden>
+      <h2 class="ok-title">You're signed up!</h2>
+      <p>Writing opens on 27 December at 12:00 IST. Keep your four words safe: you need them again on 31 December at 11:45 IST.</p>
+      <p>Your key code: <strong id="joined-key-code"></strong></p>
+      <p><label for="test-passphrase">Not sure you saved your words? Test them here. If you have lost them, make a new passphrase before 27 December.</label></p>
+      <input id="test-passphrase" class="words" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <p class="row">
+        <button id="test" type="button">Test my words</button>
+        <button id="redo" type="button" class="quiet">Make a new passphrase</button>
+      </p>
+      <p id="test-result" role="alert"></p>
+    </div>
+    </div>
+    <div id="stage"></div>
+    <p id="extra"></p>
+    <div class="foot small">
+      <span id="welcome"></span>
+      <button id="thanks-link" type="button" class="text" hidden>Thank you</button>
+      <span id="own-key" hidden><button type="button" class="tip" data-tip="If the code a classmate sees next to your name differs from the one you wrote down at signup, notes to you are not safe.">Your key code</button> <strong id="own-key-code"></strong></span>
+      <button id="held" type="button" class="tip" hidden>What do we hold right now?</button>
+      <span id="keys-hint" class="keys-hint"></span>
+    </div>
+  </main>
+</body>
+</html>

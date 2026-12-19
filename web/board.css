@@ -1,0 +1,148 @@
+/* The class board: the cork wall, the coverflow and the page modal.
+   Colours, fonts and sizes come from theme.css. Loaded after style.css. */
+
+/* The board uses the whole width of the screen, not the narrow page column. */
+main:has(.panel:not([hidden]) > .bv-board) { padding-inline: var(--gutter); }
+.bv-board { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-3); padding-block: var(--space-3); }
+
+/* ---- Toolbar: view switch, random, division chips, search, count ---- */
+.bv-tools { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.bv-chips { gap: var(--space-2); }
+.bv-tools input[type='search'] { width: 16rem; max-width: 100%; }
+.bv-tools .small { margin-left: auto; font-variant-numeric: tabular-nums; }
+.bv-area { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.bv-cork, .bv-flow { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.bv-area .say { margin-block: auto; }
+
+/* ---- The page card, the same in both views ---- */
+.bv-card { display: flex; flex-direction: column; align-items: stretch; gap: 0.25em; width: 100%; height: 100%; padding: 0.7em 0.7em 0.8em;
+  overflow: hidden; text-align: left; font: 400 1em/1.3 var(--font-body); color: var(--ink); background: var(--card);
+  border: var(--border); border-radius: var(--radius); box-shadow: 1px 3px 8px rgb(0 0 0 / 0.22); }
+.bv-card:hover:not(:disabled) { opacity: 1; border-color: var(--ink); }
+.bv-card-photo { flex: none; width: 100%; height: 6.2em; margin: 0 0 0.35em; object-fit: cover; border-radius: var(--radius-sm); max-height: none; }
+.bv-blank { display: grid; place-items: center; color: #fff; font: 700 2.4em var(--font-display); text-shadow: 0 1px 3px rgb(0 0 0 / 0.35); user-select: none; border-radius: var(--radius-sm); }
+.bv-card-name { font: 600 1.05em/1.2 var(--font-display); overflow-wrap: anywhere; }
+.bv-card-div { color: var(--pencil); font-size: 0.82em; }
+.bv-card-quote { margin-top: 0.25em; font-size: 0.86em; font-style: italic; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+
+/* ---- Cork wall ---- */
+.bv-view { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; isolation: isolate; border: var(--border); border-radius: var(--radius);
+  background: var(--accent-soft); scrollbar-width: thin; scrollbar-gutter: stable; /* or the wall re-lays itself out for ever */ outline-offset: -2px; }
+.bv-wall { position: relative; font-size: var(--fs, 14px);
+  background-image: radial-gradient(var(--line) 1.5px, transparent 1.6px), radial-gradient(var(--line) 1px, transparent 1.2px);
+  background-size: 23px 23px, 37px 37px; background-position: 0 0, 11px 17px; }
+.bv-note { position: absolute; width: var(--w); height: var(--h); transform: rotate(var(--tilt, 0deg));
+  transition: transform var(--fast) var(--ease); }
+/* Cards slide to their new places only when a search or filter changes the wall. */
+.bv-wall.sliding .bv-note { transition: left var(--slow) var(--ease), top var(--slow) var(--ease), width var(--slow) var(--ease), height var(--slow) var(--ease), transform var(--fast) var(--ease); }
+.bv-note:hover, .bv-note:focus-within { transform: rotate(0deg) scale(1.03); z-index: 2; }
+.bv-pin { position: absolute; z-index: 1; top: -0.4em; left: 50%; width: 0.85em; height: 0.85em; margin-left: -0.42em; border-radius: 50%;
+  background: var(--bad); box-shadow: 1px 2px 3px rgb(0 0 0 / 0.4); pointer-events: none; }
+/* Square, like every uploaded photo (FRAMES in crop.js), so none is cut. */
+.bv-note .bv-card-photo { height: auto; aspect-ratio: 1; }
+.bv-note .bv-card-name { flex: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.bv-note .bv-card-div { flex: none; }
+.bv-note .bv-card-quote { flex: none; -webkit-line-clamp: 2; line-clamp: 2; }
+
+/* ---- Coverflow ---- */
+.bv-stage { position: relative; flex: 1; min-height: 20rem; overflow: hidden; perspective: 1100px; perspective-origin: 50% 40%;
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: -4px; font-size: var(--fs, 15px); }
+.bv-stage.dragging { cursor: grabbing; }
+.bv-flowcard { position: absolute; left: 50%; top: 50%; width: var(--cf-w, 15rem); height: var(--cf-h, 22rem);
+  transition: transform var(--slow) var(--ease), opacity var(--slow); transform-style: preserve-3d; will-change: transform; }
+.bv-flowcard .bv-card { box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); padding: 0.9em; gap: 0.3em; }
+.bv-flowcard .bv-card-photo { align-self: center; width: calc(var(--fs, 15px) * 8); height: calc(var(--fs, 15px) * 8); margin: 0; }
+/* Nothing pinned: the photo takes the room the notes would have had. */
+.bv-flowcard .bv-card:not(:has(.sticky)) .bv-card-photo { width: min(100%, calc(var(--cf-h, 22rem) * 0.66), calc(var(--cf-h, 22rem) - var(--fs, 15px) * 10)); height: auto; aspect-ratio: 1; }
+.bv-flowcard .bv-card-name, .bv-flowcard .bv-card-div { text-align: center; }
+.bv-flowcard .bv-card-quote { flex: none; -webkit-line-clamp: 2; line-clamp: 2; margin: 0; text-align: center; }
+.bv-card-notes { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.45em; overflow: hidden; padding: 0.3em 0.2em; }
+/* All five share the room: two lines each, fewer on a very short screen. */
+/* See-through borders, not padding: a cut-off line would show in padding. */
+.bv-card-notes .sticky { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; flex: 0 1 auto; min-height: 1.9em; overflow: hidden; padding: 0 0.6em; border: 0 solid transparent; border-width: 0.3em 0; font-size: 0.82em; line-height: 1.3; }
+.bv-flowcard.far { opacity: 0; pointer-events: none; }
+.bv-controls { flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); padding-top: var(--space-2); }
+.bv-controls input[type='range'] { width: min(28rem, 55vw); accent-color: var(--ink); }
+.bv-controls button { min-width: var(--tap); padding-inline: var(--space-3); }
+
+/* ---- The page modal: a dark backdrop and a hard-edged sheet ---- */
+body.bv-open { overflow: hidden; }
+.bv-backdrop { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; padding: var(--space-3);
+  background: rgb(0 0 0 / 0.78); backdrop-filter: blur(4px); }
+.bv-modal { width: min(44rem, 100%); max-height: 100%; overflow: auto; padding: var(--space-4) var(--space-5);
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.14), 0 24px 70px rgb(0 0 0 / 0.6); outline: none; }
+.bv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.bv-head h2 { margin: 0; overflow-wrap: anywhere; }
+.bv-body { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); margin: var(--space-3) 0; }
+.bv-photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; max-height: none; border-radius: var(--radius-sm); font-size: 3rem; }
+.bv-meta { margin: 0; }
+.bv-quote blockquote { margin-top: var(--space-2); padding-left: var(--space-3); border-left: 3px solid var(--ink); }
+.bv-sub { margin: var(--space-3) 0 var(--space-2); font: 600 var(--text-sm) var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--pencil); }
+.bv-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-3); }
+.bv-pinned .sticky { height: 12rem; overflow-y: auto; }
+.bv-modal .report { margin-block: var(--space-1) 0; }
+.bv-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--border); }
+.bv-modal > .small { margin-bottom: 0; }
+
+/* Search and filter buttons: phones only, where the box and the chips fold. */
+.bv-fold { display: none !important; }
+
+/* ---- Phones: one row of buttons, the modal stacks ---- */
+@media (max-width: 48rem), (max-height: 34rem) and (pointer: coarse) {
+  /* The header keeps only its tabs here. The rest is one tap away on any other. */
+  body:has(#member > .panel:not([hidden]) > .bv-board) header { min-height: 0; padding-top: 0; }
+  body:has(#member > .panel:not([hidden]) > .bv-board) header > :not(#nav) { display: none; }
+  .bv-fold { display: inline-grid !important; }
+  .bv-fold[aria-expanded='true'], .bv-fold.active { background: var(--accent); color: var(--accent-ink); }
+  .bv-tools:not(.show-search) input[type='search'], .bv-tools:not(.show-filter) .bv-chips { display: none; }
+  /* The wall is the point of this screen: edge to edge, with little around it. */
+  .bv-board { padding-block: 0; }
+  .bv-area { margin-inline: calc(-1 * var(--gutter)); }
+  .bv-view { border-inline: 0; border-bottom: 0; border-radius: 0; }
+  .panel:has(> .bv-board) { padding-bottom: 0; overflow: visible; }
+  .bv-chips { flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; min-width: 0; scrollbar-width: none; order: 3; }
+  .bv-chips .chip { flex: none; }
+  .bv-tools { gap: var(--space-2); }
+  .panel:has(> .bv-board) { padding-top: var(--space-1); }
+  .bv-board { gap: var(--space-1); }
+  /* Cover view: a finger turns the pages, so one thin line is enough. The
+     arrow buttons stay for screen readers. */
+  .bv-stage { min-height: 0; }
+  .bv-controls { flex-wrap: nowrap; gap: var(--space-3); padding: 0 var(--gutter); height: 1.75rem; }
+  .bv-controls input[type='range'] { flex: 1; width: auto; min-width: 0; height: 100%; margin: 0; }
+  .bv-controls .small { font-size: 0.75rem; white-space: nowrap; }
+  .bv-controls button { position: absolute; width: 1px; height: 1px; min-width: 0; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .bv-tools input[type='search'] { flex: 1; width: auto; min-width: 0; }
+  /* The count stays for screen readers; the wall itself shows the result. */
+  .bv-tools .small { position: absolute; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bv-modal { padding: var(--space-3); }
+  .bv-body { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-3); }
+  .bv-photo { font-size: 2.25rem; }
+  .bv-notes { grid-template-columns: 1fr 1fr; }
+}
+
+/* Calm: no sliding, no fan turning, no blur. */
+@media (prefers-reduced-motion: reduce) {
+  .bv-note, .bv-flowcard { transition: none; }
+  .bv-note:hover, .bv-note:focus-within { transform: rotate(var(--tilt, 0deg)); }
+  .bv-backdrop { backdrop-filter: none; }
+}
+
+/* The toolbar is at the top, so its hover names open downwards. */
+.bv-tools [data-hint]::after { top: calc(100% + 0.4rem); bottom: auto; left: 0; translate: 0; }
+
+/* ---- Before the board is live: your page, and locked places ---- */
+.bv-waiting { width: 100%; max-width: 46rem; margin-inline: auto; padding-block: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); }
+.bv-waiting > * { flex: none; }
+.bv-waiting > .small { text-align: center; margin: 0 auto; }
+.bv-waiting .page-card { padding: var(--space-4); }
+.bv-locked-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
+.bv-locked { height: 11rem; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3); border: var(--border); border-radius: var(--radius); background: var(--accent-soft); }
+.bv-locked span { height: 0.6rem; border-radius: 1rem; background: var(--line); }
+.bv-locked span:first-child { flex: 1; height: auto; border-radius: var(--radius-sm); display: grid; place-items: center; }
+.bv-locked .icon { width: 2rem; height: 2rem; color: var(--ink); opacity: 0.45; }
+.bv-locked span:last-child { width: 60%; }
+.bv-waiting .lock { margin: 0 auto; font-size: var(--text-md); }
+.bv-waiting .lock h2, .bv-waiting .lock-about { display: none; }
+.bv-head [data-hint]::after { left: auto; right: 0; translate: 0; top: calc(100% + 0.4rem); bottom: auto; }

@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1400" width="2600" height="1400" font-family="system-ui, sans-serif">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="170" y="140" width="500" height="900" rx="8" fill="#eef5ff" stroke="#6c8ebf" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="720" y="140" width="540" height="600" rx="8" fill="#fff6e8" stroke="#d79b00" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="1540" y="140" width="800" height="1030" rx="8" fill="#eaf7ef" stroke="#82b366" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="720" y="1210" width="1620" height="240" rx="8" fill="#f4f4f4" stroke="#888888" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="1560" y="200" width="200" height="640" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1660" y="464" font-size="12" fill="#222222" text-anchor="middle">PostgREST API</text>
+<text x="1660" y="479" font-size="12" fill="#222222" text-anchor="middle">JWT -> who is calling</text>
+<text x="1660" y="494" font-size="12" fill="#222222" text-anchor="middle">RLS on every table</text>
+<text x="1660" y="509" font-size="12" fill="#222222" text-anchor="middle">send_note is the only way</text>
+<text x="1660" y="524" font-size="12" fill="#222222" text-anchor="middle">to add a note</text>
+<text x="1660" y="539" font-size="12" fill="#222222" text-anchor="middle">find_classmate: name</text>
+<text x="1660" y="554" font-size="12" fill="#222222" text-anchor="middle">search, other divisions</text>
+<text x="1660" y="569" font-size="12" fill="#222222" text-anchor="middle">no sender column, no</text>
+<text x="1660" y="584" font-size="12" fill="#222222" text-anchor="middle">timestamps, random UUIDs</text>
+<line x1="240" y1="49.13513513513514" x2="300" y2="49.45945945945946" stroke="#666666" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<line x1="500" y1="50" x2="550" y2="50" stroke="#666666" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="525" y="50" font-size="11" fill="#444" text-anchor="middle">publish</text>
+<line x1="608.7912087912088" y1="80" x2="443.95604395604397" y2="200" stroke="#666666" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="526.3736263736264" y="140" font-size="11" fill="#444" text-anchor="middle">served to browser</text>
+<line x1="1120" y1="80" x2="1120" y2="470" stroke="#666666" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1120" y="275" font-size="11" fill="#444" text-anchor="middle">commit keys.json</text>
+<line x1="106" y1="219.2173913043478" x2="190" y2="222.8695652173913" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="148" y="221.04347826086956" font-size="11" fill="#444" text-anchor="middle">1 open site</text>
+<line x1="400" y1="264" x2="400" y2="290" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="400" y="277" font-size="11" fill="#444" text-anchor="middle">2 join</text>
+<line x1="400" y1="354" x2="400" y2="380" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="400" y="367" font-size="11" fill="#444" text-anchor="middle">3 later: log in</text>
+<line x1="400" y1="444" x2="400" y2="470" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="400" y="457" font-size="11" fill="#444" text-anchor="middle">4 writing opens</text>
+<line x1="400" y1="534" x2="400" y2="646" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="400" y="590" font-size="11" fill="#444" text-anchor="middle">5 reveal day</text>
+<line x1="400" y1="734" x2="400" y2="740" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="400" y="737" font-size="11" fill="#444" text-anchor="middle">6 pin favourites</text>
+<line x1="400" y1="804" x2="400" y2="828" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="400" y="816" font-size="11" fill="#444" text-anchor="middle">7 board opens</text>
+<line x1="190" y1="324.60869565217394" x2="104" y2="325.6770186335404" stroke="#7b1fa2" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="147" y="325.14285714285717" font-size="11" fill="#444" text-anchor="middle">Google sign-in</text>
+<line x1="104" y1="335.68015170670037" x2="1565.993208828523" y2="880" stroke="#7b1fa2" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="834.9966044142615" y="607.8400758533502" font-size="11" fill="#444" text-anchor="middle">ID token</text>
+<line x1="1660" y1="880" x2="1660" y2="840" stroke="#7b1fa2" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1660" y="860" font-size="11" fill="#444" text-anchor="middle">session JWT</text>
+<line x1="610" y1="322" x2="740" y2="322" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="675" y="322" font-size="11" fill="#444" text-anchor="middle">make keys</text>
+<line x1="610" y1="412" x2="740" y2="412" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="675" y="412" font-size="11" fill="#444" text-anchor="middle">unlock</text>
+<line x1="865" y1="354" x2="865" y2="380" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="865" y="367" font-size="11" fill="#444" text-anchor="middle">lock with passphrase</text>
+<line x1="610" y1="502" x2="740" y2="502" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="675" y="502" font-size="11" fill="#444" text-anchor="middle">verify recipient</text>
+<line x1="865" y1="534" x2="865" y2="560" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="865" y="547" font-size="11" fill="#444" text-anchor="middle">ok to seal</text>
+<line x1="565.3333333333334" y1="534" x2="740" y2="567.8064516129032" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="652.6666666666667" y="550.9032258064516" font-size="11" fill="#444" text-anchor="middle">plaintext</text>
+<line x1="1010" y1="502" x2="990" y2="502" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<line x1="989.0579710144928" y1="444" x2="1330" y2="531.9439252336449" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1159.5289855072465" y="487.97196261682245" font-size="11" fill="#444" text-anchor="middle">public key + LOCKED private key</text>
+<line x1="990" y1="582.1869158878504" x2="1330" y2="555.4953271028037" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1160" y="568.8411214953271" font-size="11" fill="#444" text-anchor="middle">ciphertext only</text>
+<line x1="1330" y1="567.2710280373832" x2="990" y2="651.1588785046729" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1160" y="609.214953271028" font-size="11" fill="#444" text-anchor="middle">my ciphertext</text>
+<line x1="610" y1="686.3870967741935" x2="740" y2="684.1505376344086" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="675" y="685.2688172043011" font-size="11" fill="#444" text-anchor="middle">decrypt locally</text>
+<line x1="544.1441441441441" y1="740" x2="1330" y2="565.54" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="937.072072072072" y="652.77" font-size="11" fill="#444" text-anchor="middle">pinned note as readable text</text>
+<line x1="511.82108626198084" y1="828" x2="1330" y2="571.91" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="920.9105431309904" y="699.9549999999999" font-size="11" fill="#444" text-anchor="middle">read board / report</text>
+<line x1="1470" y1="541.9230769230769" x2="1560" y2="531.5384615384615" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1515" y="536.7307692307693" font-size="11" fill="#444" text-anchor="middle">HTTPS + JWT</text>
+<line x1="1760" y1="407.2" x2="1876.3120567375886" y2="276" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<line x1="1760" y1="447.2" x2="1857.8021978021977" y2="376" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1808.901098901099" y="411.6" font-size="11" fill="#444" text-anchor="middle">rpc</text>
+<line x1="2030" y1="338" x2="2060" y2="338" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="2045" y="338" font-size="11" fill="#444" text-anchor="middle">record</text>
+<line x1="1910" y1="376" x2="1910" y2="400" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1910" y="388" font-size="11" fill="#444" text-anchor="middle">enqueue</text>
+<line x1="2030" y1="438" x2="2060" y2="438" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="2045" y="438" font-size="11" fill="#444" text-anchor="middle">flush</text>
+<line x1="1760" y1="527.2" x2="1790" y2="529.36" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1775" y="528.28" font-size="11" fill="#444" text-anchor="middle">read inbox</text>
+<line x1="2012.6" y1="500" x2="2077.4" y2="476" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="2045" y="488" font-size="11" fill="#444" text-anchor="middle">after reveal</text>
+<line x1="2030" y1="538" x2="2060" y2="538" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<line x1="2180" y1="576" x2="2180" y2="600" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<line x1="2030" y1="638" x2="2060" y2="638" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="2045" y="638" font-size="11" fill="#444" text-anchor="middle">3 reports hide</text>
+<line x1="1760" y1="567.2" x2="1829.4915254237287" y2="600" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<line x1="1760" y1="607.2" x2="1866.4220183486239" y2="700" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<line x1="2380" y1="429.2280701754386" x2="2300" y2="432.7368421052632" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="2340" y="430.9824561403509" font-size="11" fill="#444" text-anchor="middle">sees ciphertext only</text>
+<line x1="1602.888888888889" y1="1210" x2="1627.1851851851852" y2="1170" stroke="#666666" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1615.037037037037" y="1190" font-size="11" fill="#444" text-anchor="middle">cron + RLS time checks drive every phase</text>
+<line x1="1470" y1="589.5294117647059" x2="1842.7083333333333" y2="800" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1656.3541666666665" y="694.7647058823529" font-size="11" fill="#444" text-anchor="middle">search / feedback / totals</text>
+<line x1="446.3215258855586" y1="900" x2="1330" y2="575.69" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="888.1607629427792" y="737.845" font-size="11" fill="#444" text-anchor="middle">report</text>
+<line x1="1760" y1="598.4615384615385" x2="2131.5686274509803" y2="890" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1945.7843137254902" y="744.2307692307693" font-size="11" fill="#444" text-anchor="middle">rpc</text>
+<line x1="2060" y1="928" x2="2030" y2="928" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="2045" y="928" font-size="11" fill="#444" text-anchor="middle">insert</text>
+<line x1="1470" y1="615.6078431372549" x2="1869.4560669456066" y2="990" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1669.7280334728034" y="802.8039215686274" font-size="11" fill="#444" text-anchor="middle">signups.js (live, 30 s)</text>
+<line x1="1470" y1="592.8974358974359" x2="2117.9916317991633" y2="990" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1793.9958158995817" y="791.448717948718" font-size="11" fill="#444" text-anchor="middle">counts</text>
+<line x1="610" y1="1025.8807947019868" x2="1790" y2="1109.4966887417218" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1200" y="1067.6887417218543" font-size="11" fill="#444" text-anchor="middle">anon: one number</text>
+<line x1="1760" y1="1028" x2="1790" y2="1028" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+<text x="1775" y="1028" font-size="11" fill="#444" text-anchor="middle">decides which screen</text>
+<line x1="40" y1="1152" x2="110" y2="1152" stroke="#1a73e8" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="40" y1="1186" x2="110" y2="1186" stroke="#d97706" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="40" y1="1220" x2="110" y2="1220" stroke="#c0392b" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="40" y1="1254" x2="110" y2="1254" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="40" y1="1288" x2="110" y2="1288" stroke="#666666" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="1540" y="53" font-size="24" font-weight="bold" fill="#222222" text-anchor="start">Unsaid Notes  -  how a note travels, UI to database</text>
+<text x="1540" y="81.33333333333333" font-size="13" fill="#666666" text-anchor="start">Anonymous, end-to-end encrypted notes · one site · five divisions · write to anyone</text>
+<rect x="190" y="24" width="50" height="50" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="215" y="45.5" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">GitHub</text>
+<text x="215" y="60.5" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">repo</text>
+<rect x="300" y="20" width="200" height="60" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="39" font-size="12" fill="#222222" text-anchor="middle">deploy.yml</text>
+<text x="400" y="54" font-size="12" fill="#222222" text-anchor="middle">builds site, publishes</text>
+<text x="400" y="69" font-size="12" fill="#222222" text-anchor="middle">file hashes</text>
+<rect x="308" y="39" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="550" y="20" width="200" height="60" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="650" y="39" font-size="12" fill="#222222" text-anchor="middle">GitHub Pages</text>
+<text x="650" y="54" font-size="12" fill="#222222" text-anchor="middle">static site, no server</text>
+<text x="650" y="69" font-size="12" fill="#222222" text-anchor="middle">code</text>
+<rect x="558" y="39" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1010" y="20" width="220" height="60" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="1120" y="39" font-size="12" fill="#222222" text-anchor="middle">keys.yml</text>
+<text x="1120" y="54" font-size="12" fill="#222222" text-anchor="middle">freezes keys.json at writing</text>
+<text x="1120" y="69" font-size="12" fill="#222222" text-anchor="middle">open</text>
+<rect x="1018" y="39" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="50" y="190" width="56" height="56" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="78" y="222" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Student</text>
+<rect x="52" y="300" width="52" height="52" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="78" y="330" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Google</text>
+<rect x="190" y="150" width="28" height="28" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="224" y="168" font-size="15" font-weight="bold" fill="#222222" text-anchor="start">Student's browser  (plain JS, /web)</text>
+<rect x="190" y="200" width="420" height="64" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="221" font-size="12" fill="#222222" text-anchor="middle">nav.js: top bar (Home, member screens, Questions)</text>
+<text x="400" y="236" font-size="12" fill="#222222" text-anchor="middle">landing.js + tips.js</text>
+<text x="400" y="251" font-size="12" fill="#222222" text-anchor="middle">4 panels, countdown, pop-ups</text>
+<rect x="190" y="290" width="420" height="64" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="311" font-size="12" fill="#222222" text-anchor="middle">signup.js</text>
+<text x="400" y="326" font-size="12" fill="#222222" text-anchor="middle">Google sign-in, passphrase, key code,</text>
+<text x="400" y="341" font-size="12" fill="#222222" text-anchor="middle">passphrase test (stays on device)</text>
+<rect x="190" y="380" width="420" height="64" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="408.5" font-size="12" fill="#222222" text-anchor="middle">member.js + remember.js</text>
+<text x="400" y="423.5" font-size="12" fill="#222222" text-anchor="middle">passphrase unlocks private key (memory only)</text>
+<rect x="190" y="470" width="420" height="64" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="491" font-size="12" fill="#222222" text-anchor="middle">write.js + deck.js + screen.js</text>
+<text x="400" y="506" font-size="12" fill="#222222" text-anchor="middle">division list + card, arrow keys, search other divisions,</text>
+<text x="400" y="521" font-size="12" fill="#222222" text-anchor="middle">last look, send once</text>
+<rect x="190" y="646" width="420" height="88" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="664" font-size="12" fill="#222222" text-anchor="middle">inbox.js</text>
+<text x="400" y="679" font-size="12" fill="#222222" text-anchor="middle">after reveal: card stack, one note on top, hide, download.</text>
+<text x="400" y="694" font-size="12" fill="#222222" text-anchor="middle">guest.js: non-members view the board only. pdf.js (after</text>
+<text x="400" y="709" font-size="12" fill="#222222" text-anchor="middle">saving a page): page + all notes as a PDF, built in the</text>
+<text x="400" y="724" font-size="12" fill="#222222" text-anchor="middle">browser. notelayout.js lays out the notes for the PDF</text>
+<rect x="190" y="740" width="420" height="64" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="761" font-size="12" fill="#222222" text-anchor="middle">My page: page.js + crop.js</text>
+<text x="400" y="776" font-size="12" fill="#222222" text-anchor="middle">pin up to 5, square photo (crop, EXIF stripped), quote;</text>
+<text x="400" y="791" font-size="12" fill="#222222" text-anchor="middle">preview and downloads; nothing uploads until Save</text>
+<rect x="190" y="828" width="420" height="70" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="844.5" font-size="12" fill="#222222" text-anchor="middle">board.js + board-views/ + finale.js</text>
+<text x="400" y="859.5" font-size="12" fill="#222222" text-anchor="middle">board: cork wall or coverflow (switch), search, division</text>
+<text x="400" y="874.5" font-size="12" fill="#222222" text-anchor="middle">filter, random page, page modal, report; before board_at</text>
+<text x="400" y="889.5" font-size="12" fill="#222222" text-anchor="middle">your own page only; class totals, feedback wall (30 words)</text>
+<rect x="740" y="150" width="28" height="28" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="774" y="168" font-size="15" font-weight="bold" fill="#9a5b00" text-anchor="start">Crypto vault  (/web/crypto · libsodium)</text>
+<text x="740" y="723.6666666666666" font-size="11" fill="#9a5b00" text-anchor="start">keys and plaintext never leave this box</text>
+<rect x="740" y="290" width="250" height="64" rx="8" fill="#fffdf8" stroke="#d79b00" stroke-width="1.5"/>
+<text x="865" y="318.5" font-size="12" fill="#222222" text-anchor="middle">Keygen + passphrase</text>
+<text x="865" y="333.5" font-size="12" fill="#222222" text-anchor="middle">X25519 pair, 4 EFF words</text>
+<rect x="748" y="311" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="740" y="380" width="250" height="64" rx="8" fill="#fffdf8" stroke="#d79b00" stroke-width="1.5"/>
+<text x="865" y="408.5" font-size="12" fill="#222222" text-anchor="middle">Lock / unlock private key</text>
+<text x="865" y="423.5" font-size="12" fill="#222222" text-anchor="middle">Argon2id + secretbox</text>
+<rect x="748" y="401" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="740" y="470" width="250" height="64" rx="8" fill="#fffdf8" stroke="#d79b00" stroke-width="1.5"/>
+<text x="865" y="498.5" font-size="12" fill="#222222" text-anchor="middle">Key code check</text>
+<text x="865" y="513.5" font-size="12" fill="#222222" text-anchor="middle">recipient key must match keys.json</text>
+<rect x="748" y="491" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="740" y="560" width="250" height="64" rx="8" fill="#fffdf8" stroke="#d79b00" stroke-width="1.5"/>
+<text x="865" y="588.5" font-size="12" fill="#222222" text-anchor="middle">Seal note</text>
+<text x="865" y="603.5" font-size="12" fill="#222222" text-anchor="middle">pad to 1 or 2 KB, box_seal</text>
+<rect x="748" y="581" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="740" y="650" width="250" height="64" rx="8" fill="#fffdf8" stroke="#d79b00" stroke-width="1.5"/>
+<text x="865" y="678.5" font-size="12" fill="#222222" text-anchor="middle">Open note</text>
+<text x="865" y="693.5" font-size="12" fill="#222222" text-anchor="middle">box_seal_open + unpad</text>
+<rect x="748" y="671" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1010" y="470" width="220" height="64" rx="8" fill="#fffdf8" stroke="#d79b00" stroke-width="1.5"/>
+<text x="1120" y="491" font-size="12" fill="#222222" text-anchor="middle">keys.json</text>
+<text x="1120" y="506" font-size="12" fill="#222222" text-anchor="middle">frozen public keys by random</text>
+<text x="1120" y="521" font-size="12" fill="#222222" text-anchor="middle">ID</text>
+<rect x="1018" y="491" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1330" y="200" width="140" height="700" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+<text x="1400" y="486.5" font-size="12" fill="#222222" text-anchor="middle">api.js</text>
+<text x="1400" y="501.5" font-size="12" fill="#222222" text-anchor="middle">the only door to</text>
+<text x="1400" y="516.5" font-size="12" fill="#222222" text-anchor="middle">the server</text>
+<text x="1400" y="531.5" font-size="12" fill="#222222" text-anchor="middle">sends ciphertext</text>
+<text x="1400" y="546.5" font-size="12" fill="#222222" text-anchor="middle">and public data</text>
+<text x="1400" y="561.5" font-size="12" fill="#222222" text-anchor="middle">renders</text>
+<text x="1400" y="576.5" font-size="12" fill="#222222" text-anchor="middle">everything as</text>
+<text x="1400" y="591.5" font-size="12" fill="#222222" text-anchor="middle">text</text>
+<text x="1400" y="606.5" font-size="12" fill="#222222" text-anchor="middle">(textContent),</text>
+<text x="1400" y="621.5" font-size="12" fill="#222222" text-anchor="middle">never HTML</text>
+<rect x="1560" y="148" width="36" height="36" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="1604" y="172.66666666666666" font-size="20" font-weight="bold" fill="#222222" text-anchor="start">Supabase</text>
+<rect x="1800" y="150" width="32" height="32" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="1840" y="171" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="start">Postgres + RLS (ciphertext only)</text>
+<rect x="1560" y="880" width="200" height="70" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1.5"/>
+<text x="1660" y="904" font-size="12" fill="#222222" text-anchor="middle">Supabase Auth</text>
+<text x="1660" y="919" font-size="12" fill="#222222" text-anchor="middle">re-checks email_verified +</text>
+<text x="1660" y="934" font-size="12" fill="#222222" text-anchor="middle">hd</text>
+<rect x="1568" y="904" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1790" y="200" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1910" y="227" font-size="12" fill="#222222" text-anchor="middle">users</text>
+<text x="1910" y="242" font-size="12" fill="#222222" text-anchor="middle">roll, name claim, division,</text>
+<text x="1910" y="257" font-size="12" fill="#222222" text-anchor="middle">public key, LOCKED private key</text>
+<rect x="1798" y="227" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="2060" y="200" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="234.5" font-size="12" fill="#222222" text-anchor="middle">settings</text>
+<text x="2180" y="249.5" font-size="12" fill="#222222" text-anchor="middle">schedule in IST, read by RLS</text>
+<rect x="2068" y="227" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1790" y="300" width="240" height="76" rx="8" fill="#fff8d6" stroke="#b8860b" stroke-width="1.5"/>
+<text x="1910" y="334.5" font-size="12" fill="#222222" text-anchor="middle">send_note()</text>
+<text x="1910" y="349.5" font-size="12" fill="#222222" text-anchor="middle">open? not sent yet? any division</text>
+<rect x="1798" y="327" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="2060" y="300" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="319.5" font-size="12" fill="#222222" text-anchor="middle">sent + write_counts</text>
+<text x="2180" y="334.5" font-size="12" fill="#222222" text-anchor="middle">who wrote to whom (deleted at</text>
+<text x="2180" y="349.5" font-size="12" fill="#222222" text-anchor="middle">close); write_counts feeds the</text>
+<text x="2180" y="364.5" font-size="12" fill="#222222" text-anchor="middle">class total only</text>
+<rect x="2068" y="327" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1790" y="400" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1910" y="427" font-size="12" fill="#222222" text-anchor="middle">note_queue</text>
+<text x="1910" y="442" font-size="12" fill="#222222" text-anchor="middle">ciphertext + recipient, no link</text>
+<text x="1910" y="457" font-size="12" fill="#222222" text-anchor="middle">to sender</text>
+<rect x="1798" y="427" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="2060" y="400" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="427" font-size="12" fill="#222222" text-anchor="middle">notes</text>
+<text x="2180" y="442" font-size="12" fill="#222222" text-anchor="middle">random UUID, ciphertext, hidden</text>
+<text x="2180" y="457" font-size="12" fill="#222222" text-anchor="middle">flag</text>
+<rect x="2068" y="427" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1790" y="500" width="240" height="76" rx="8" fill="#fff8d6" stroke="#b8860b" stroke-width="1.5"/>
+<text x="1910" y="527" font-size="12" fill="#222222" text-anchor="middle">RLS gate</text>
+<text x="1910" y="542" font-size="12" fill="#222222" text-anchor="middle">notes readable only when now()</text>
+<text x="1910" y="557" font-size="12" fill="#222222" text-anchor="middle">>= reveal_at</text>
+<rect x="1798" y="527" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="2060" y="500" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="527" font-size="12" fill="#222222" text-anchor="middle">pages + pins</text>
+<text x="2180" y="542" font-size="12" fill="#222222" text-anchor="middle">pinned notes as readable text,</text>
+<text x="2180" y="557" font-size="12" fill="#222222" text-anchor="middle">photo, quote</text>
+<rect x="2068" y="527" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1790" y="600" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1910" y="627" font-size="12" fill="#222222" text-anchor="middle">reports + feedback_reports</text>
+<text x="1910" y="642" font-size="12" fill="#222222" text-anchor="middle">3 reports auto-hide (board,</text>
+<text x="1910" y="657" font-size="12" fill="#222222" text-anchor="middle">feedback)</text>
+<rect x="1798" y="627" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="2060" y="600" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="627" font-size="12" fill="#222222" text-anchor="middle">views</text>
+<text x="2180" y="642" font-size="12" fill="#222222" text-anchor="middle">roster (division only), board</text>
+<text x="2180" y="657" font-size="12" fill="#222222" text-anchor="middle">(class-wide)</text>
+<rect x="2068" y="627" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1790" y="700" width="240" height="76" rx="8" fill="#fff8d6" stroke="#b8860b" stroke-width="1.5"/>
+<text x="1910" y="719.5" font-size="12" fill="#222222" text-anchor="middle">college_only(): checked before</text>
+<text x="1910" y="734.5" font-size="12" fill="#222222" text-anchor="middle">every request</text>
+<text x="1910" y="749.5" font-size="12" fill="#222222" text-anchor="middle">join(): roll regex +</text>
+<text x="1910" y="764.5" font-size="12" fill="#222222" text-anchor="middle">divisions.json + exceptions</text>
+<rect x="1798" y="727" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="2380" y="400" width="56" height="56" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="2454" y="432" font-size="12" font-weight="bold" fill="#222222" text-anchor="middle">Organizer Team</text>
+<rect x="740" y="1220" width="28" height="28" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="774" y="1238" font-size="15" font-weight="bold" fill="#555555" text-anchor="start">pg_cron + GitHub Actions  -  nothing needs a person after launch</text>
+<rect x="745" y="1270" width="240" height="100" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="865" y="1301.5" font-size="12" fill="#222222" text-anchor="middle">flush_queue</text>
+<text x="865" y="1316.5" font-size="12" fill="#222222" text-anchor="middle">every 10 s, shuffles queue into</text>
+<text x="865" y="1331.5" font-size="12" fill="#222222" text-anchor="middle">notes, keeps 10 back (whole</text>
+<text x="865" y="1346.5" font-size="12" fill="#222222" text-anchor="middle">queue)</text>
+<rect x="753" y="1309" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1010" y="1270" width="240" height="100" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="1130" y="1309" font-size="12" fill="#222222" text-anchor="middle">close_writing</text>
+<text x="1130" y="1324" font-size="12" fill="#222222" text-anchor="middle">Dec 31 09:00, flush all, delete</text>
+<text x="1130" y="1339" font-size="12" fill="#222222" text-anchor="middle">sent list</text>
+<rect x="1018" y="1309" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1275" y="1270" width="240" height="100" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="1395" y="1309" font-size="12" fill="#222222" text-anchor="middle">reveal_at</text>
+<text x="1395" y="1324" font-size="12" fill="#222222" text-anchor="middle">Dec 31 11:45, inboxes + pinning</text>
+<text x="1395" y="1339" font-size="12" fill="#222222" text-anchor="middle">open</text>
+<rect x="1283" y="1309" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1540" y="1270" width="240" height="100" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="1660" y="1316.5" font-size="12" fill="#222222" text-anchor="middle">board_at</text>
+<text x="1660" y="1331.5" font-size="12" fill="#222222" text-anchor="middle">Jan 1 11:45, board goes live</text>
+<rect x="1548" y="1309" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="1805" y="1270" width="240" height="100" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="1925" y="1316.5" font-size="12" fill="#222222" text-anchor="middle">shutdown_at</text>
+<text x="1925" y="1331.5" font-size="12" fill="#222222" text-anchor="middle">Jan 15, all data deleted</text>
+<rect x="1813" y="1309" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<rect x="2070" y="1270" width="240" height="100" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="2190" y="1316.5" font-size="12" fill="#222222" text-anchor="middle">keep-alive.yml</text>
+<text x="2190" y="1331.5" font-size="12" fill="#222222" text-anchor="middle">stops the free project pausing</text>
+<rect x="2078" y="1309" width="22" height="22" rx="8" fill="none" stroke="none" stroke-width="1"/>
+<text x="40" y="1117.6666666666667" font-size="14" font-weight="bold" fill="#222222" text-anchor="start">Legend</text>
+<text x="120" y="1156" font-size="12" fill="#222222" text-anchor="start">UI / normal request</text>
+<text x="120" y="1190" font-size="12" fill="#222222" text-anchor="start">crypto in browser</text>
+<text x="120" y="1224" font-size="12" fill="#222222" text-anchor="start">ciphertext leaving browser</text>
+<text x="120" y="1258" font-size="12" fill="#222222" text-anchor="start">database internals</text>
+<text x="120" y="1292" font-size="12" fill="#222222" text-anchor="start">scheduled / deploy</text>
+<rect x="2060" y="700" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="727" font-size="12" fill="#222222" text-anchor="middle">feedback + feedback_sent</text>
+<text x="2180" y="742" font-size="12" fill="#222222" text-anchor="middle">no author, no time, 30 words;</text>
+<text x="2180" y="757" font-size="12" fill="#222222" text-anchor="middle">whole table rewritten per submit</text>
+<rect x="1790" y="800" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1910" y="827" font-size="12" fill="#222222" text-anchor="middle">find_classmate()</text>
+<text x="1910" y="842" font-size="12" fill="#222222" text-anchor="middle">name search in other divisions;</text>
+<text x="1910" y="857" font-size="12" fill="#222222" text-anchor="middle">name + division + keys only</text>
+<rect x="2060" y="800" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="827" font-size="12" fill="#222222" text-anchor="middle">final_stats() + feedback_list()</text>
+<text x="2180" y="842" font-size="12" fill="#222222" text-anchor="middle">class totals and feedback,</text>
+<text x="2180" y="857" font-size="12" fill="#222222" text-anchor="middle">members only, after board_at</text>
+<rect x="190" y="542" width="420" height="30" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="553.5" font-size="12" fill="#222222" text-anchor="middle">signups.js: rough joined counts per division, no names (on</text>
+<text x="400" y="568.5" font-size="12" fill="#222222" text-anchor="middle">Home, under the countdown)</text>
+<rect x="190" y="580" width="420" height="30" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="599" font-size="12" fill="#222222" text-anchor="middle">thanks page: shown once after feedback, then from the menu</text>
+<rect x="190" y="900" width="420" height="34" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="913.5" font-size="12" fill="#222222" text-anchor="middle">report.js: opt-in Report a problem (300 chars, only on</text>
+<text x="400" y="928.5" font-size="12" fill="#222222" text-anchor="middle">click)</text>
+<rect x="1790" y="890" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1910" y="917" font-size="12" fill="#222222" text-anchor="middle">problem_reports + problem_sent</text>
+<text x="1910" y="932" font-size="12" fill="#222222" text-anchor="middle">no author, no time; students</text>
+<text x="1910" y="947" font-size="12" fill="#222222" text-anchor="middle">cannot read; deleted at shutdown</text>
+<rect x="2060" y="890" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="917" font-size="12" fill="#222222" text-anchor="middle">report_problem()</text>
+<text x="2180" y="932" font-size="12" fill="#222222" text-anchor="middle">members only, 5 per member,</text>
+<text x="2180" y="947" font-size="12" fill="#222222" text-anchor="middle">whole table rewritten per report</text>
+<rect x="1790" y="990" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1910" y="1017" font-size="12" fill="#222222" text-anchor="middle">signup_counts(), signup_total()</text>
+<text x="1910" y="1032" font-size="12" fill="#222222" text-anchor="middle">rounded down to 10; no list of</text>
+<text x="1910" y="1047" font-size="12" fill="#222222" text-anchor="middle">names</text>
+<rect x="190" y="950" width="420" height="34" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="956" font-size="12" fill="#222222" text-anchor="middle">preview.js: guest preview screen (shown to a student on the</text>
+<text x="400" y="971" font-size="12" fill="#222222" text-anchor="middle">class list before writing opens; reads eligibility and</text>
+<text x="400" y="986" font-size="12" fill="#222222" text-anchor="middle">rough counts only)</text>
+<rect x="190" y="994" width="420" height="34" rx="8" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+<text x="400" y="1007.5" font-size="12" fill="#222222" text-anchor="middle">total.js: landing page shows "N+ joined" (rounded down to</text>
+<text x="400" y="1022.5" font-size="12" fill="#222222" text-anchor="middle">10), no sign-in</text>
+<rect x="1560" y="990" width="200" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1660" y="1009.5" font-size="12" fill="#222222" text-anchor="middle">eligible_to_join()</text>
+<text x="1660" y="1024.5" font-size="12" fill="#222222" text-anchor="middle">is this account a student</text>
+<text x="1660" y="1039.5" font-size="12" fill="#222222" text-anchor="middle">on the class list who has</text>
+<text x="1660" y="1054.5" font-size="12" fill="#222222" text-anchor="middle">not joined yet?</text>
+<rect x="2060" y="990" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="2180" y="1009.5" font-size="12" fill="#222222" text-anchor="middle">signup_counts()</text>
+<text x="2180" y="1024.5" font-size="12" fill="#222222" text-anchor="middle">joined per division, rounded</text>
+<text x="2180" y="1039.5" font-size="12" fill="#222222" text-anchor="middle">down to 10; any student college</text>
+<text x="2180" y="1054.5" font-size="12" fill="#222222" text-anchor="middle">account; no names</text>
+<rect x="1790" y="1080" width="240" height="76" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="1910" y="1099.5" font-size="12" fill="#222222" text-anchor="middle">signup_total()</text>
+<text x="1910" y="1114.5" font-size="12" fill="#222222" text-anchor="middle">ONE number, rounded down to a</text>
+<text x="1910" y="1129.5" font-size="12" fill="#222222" text-anchor="middle">multiple of 10; callable without</text>
+<text x="1910" y="1144.5" font-size="12" fill="#222222" text-anchor="middle">sign-in</text>
+</svg>

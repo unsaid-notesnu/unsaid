@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <!-- Static page: pictures of the real screens, filled with made-up people. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Demo · Unsaid Notes</title>
+  <meta name="description" content="See what it looks like on the day, with made-up classmates and notes.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" blocking="render" src="theme.js"></script>
+</head>
+<body>
+  <header>
+    <a class="name" href="./">Unsaid Notes</a>
+    <nav id="nav" class="tabs" aria-label="Main">
+      <a href="./#home">Home</a>
+    </nav>
+    <span class="row">
+      <a href="faq.html">Questions</a>
+      <button id="theme" type="button" class="switch" role="switch" aria-checked="false" aria-label="Dark mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 10.2A6 6 0 0 1 5.8 3 6 6 0 1 0 13 10.2z" fill="currentColor"/></svg><span class="knob"></span></button>
+    </span>
+  </header>
+
+  <main>
+    <section class="shots">
+      <h1>This is how it will look.</h1>
+      <p class="lead">Real screens, made-up people. Every name, note and number in these pictures is invented.</p>
+      <figure class="shot">
+        <figcaption><h2>You open your notes</h2><p>31 December, 11:45 IST. Everyone at the same moment, one note at a time. Only you can read yours.</p></figcaption>
+        <picture>
+          <source media="(max-width: 48rem)" srcset="demo/note-phone.jpg" width="750" height="1450">
+          <img src="demo/note.jpg" width="1080" height="680" alt="A note on screen: You make group projects feel less like a punishment.">
+        </picture>
+      </figure>
+      <figure class="shot">
+        <figcaption><h2>The board goes live</h2><p>1 January. A yearbook of the whole batch: photos, quotes, and the notes people chose to share.</p></figcaption>
+        <picture>
+          <source media="(max-width: 48rem)" srcset="demo/board-phone.jpg" width="750" height="1624">
+          <img src="demo/board.jpg" width="1080" height="860" alt="The board: a cork wall of pages, each with a picture, a name and a quote." loading="lazy">
+        </picture>
+      </figure>
+      <figure class="shot">
+        <figcaption><h2>Everyone gets a page</h2><p>Pin up to 5 of your favourite notes. Or none. It is your page.</p></figcaption>
+        <picture>
+          <source media="(max-width: 48rem)" srcset="demo/page-phone.jpg" width="750" height="1624">
+          <img src="demo/page.jpg" width="1080" height="720" alt="One person’s page with a picture, a quote and three pinned notes." loading="lazy">
+        </picture>
+      </figure>
+      <figure class="shot">
+        <figcaption><h2>It starts with one note</h2><p>27 to 31 December. Pick a name, write, send. Anonymous unless you slide to sign.</p></figcaption>
+        <picture>
+          <source media="(max-width: 48rem)" srcset="demo/write-phone.jpg" width="750" height="1334">
+          <img src="demo/write.jpg" width="1080" height="720" alt="The writing screen: a list of classmates beside a note being written." loading="lazy">
+        </picture>
+      </figure>
+      <figure class="shot">
+        <figcaption><h2>And we all see how it went</h2><p>Class totals, never anyone’s own count, and a place to say what you thought.</p></figcaption>
+        <picture>
+          <source media="(max-width: 48rem)" srcset="demo/totals-phone.jpg" width="750" height="1624">
+          <img src="demo/totals.jpg" width="1080" height="1080" alt="Class totals and a list of short anonymous feedback." loading="lazy">
+        </picture>
+      </figure>
+      <p class="row cta-row"><a href="./">Sign up before 27 December, 12:00 IST</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# private planning and local settings
+private/
+
+# secrets
+.env
+.env.*
+*.env
+*.pem
+
+# dependencies and builds
+node_modules/
+dist/
+.DS_Store
+web/vendor/
