@@ -1,0 +1,5 @@
+{
+  "divisions": [
+    { "id": "A", "rollFrom": "00AAA001", "rollTo": "00AAA999" }
+  ]
+}

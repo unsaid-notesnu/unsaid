@@ -1,0 +1,24 @@
+/* Locked previews of screens for someone who has not joined yet (preview.js).
+   Uses the theme variables, so light and dark both work. */
+.preview { display: flex; flex-direction: column; gap: var(--space-4); width: 100%; max-width: var(--page-width); margin-inline: auto; min-height: 0; }
+.preview-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4); border: var(--border); background: var(--pop); color: var(--pop-ink); border-radius: var(--radius); }
+.preview-banner p { margin: 0; font: 400 var(--text-md)/1.4 var(--font-ui); }
+.preview-sample { position: relative; opacity: .7; filter: grayscale(.4); pointer-events: none; user-select: none; overflow: hidden; }
+.preview-badge { align-self: flex-end; margin-bottom: calc(var(--space-2) * -1); padding: var(--space-1) var(--space-3); border: var(--border); border-radius: 999px;
+  font: 600 var(--text-sm)/1 var(--font-ui); letter-spacing: .15em; color: var(--pencil); }
+.preview-card { margin: 0; padding: var(--space-3) var(--space-4); border: var(--border); background: var(--card); border-radius: var(--radius); }
+.preview-card p { margin: 0 0 var(--space-2); }
+.preview-card textarea { width: 100%; box-sizing: border-box; }
+.preview-write { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr); gap: var(--space-4); align-items: start; }
+.preview-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.preview-people li { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: var(--border); border-radius: var(--radius); background: var(--card); }
+.preview-people li.on { background: var(--accent-soft); }
+.preview-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-4); }
+.preview-page { display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.preview-photo { aspect-ratio: 4 / 5; display: grid; place-items: center; border: var(--border); background: var(--accent-soft); color: var(--pencil); border-radius: var(--radius); }
+.preview-quote { font: italic 400 var(--text-lg)/1.4 var(--font-body); }
+@media (max-width: 40rem) {
+  .preview-write, .preview-page { grid-template-columns: 1fr; }
+  .preview-photo { max-width: 10rem; }
+}

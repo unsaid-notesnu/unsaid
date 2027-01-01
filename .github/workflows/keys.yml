@@ -1,0 +1,37 @@
+# Publishes keys.json, commits it and redeploys the site. Run it from the
+# Actions tab as soon as writing opens: without that file nobody can send. The
+# list is written once and never replaced, so running it again is safe.
+name: Publish keys
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: keys
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: node tools/keys.js
+      - name: Commit
+        run: |
+          [ -f keys.json ] || exit 0
+          git add keys.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Freeze public keys"
+          git push
+      # A push made by a workflow does not start other workflows by itself.
+      - name: Deploy until the site serves the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f keys.json ] || exit 0
+          site="https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}"
+          curl -sf "$site/keys.json" | cmp -s - keys.json && exit 0
+          gh workflow run deploy.yml

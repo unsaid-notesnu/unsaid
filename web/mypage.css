@@ -1,0 +1,81 @@
+/* My page: sticky-note pin cards, photo crop, share bar. Colours are the
+   board's --sticky-* paper with dark ink in both themes. */
+.page-editor { gap: var(--space-5); }
+.pin-picker { padding: var(--space-3); }
+.pin-bar { display: flex; gap: var(--space-2); align-items: baseline; margin: 0 0 var(--space-2); }
+.pin-count { font: 600 var(--text-md)/1.2 var(--font-ui); color: var(--ink); font-variant-numeric: tabular-nums; }
+.pin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-3); align-content: start; padding: var(--space-2); }
+.pin-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 7.5rem; padding: var(--space-3); text-align: left; color: var(--sticky-ink); border: 2px solid transparent; border-radius: 2px; font: 400 var(--text-sm)/1.4 var(--font-body); box-shadow: 1px 2px 4px rgb(0 0 0 / 0.25); cursor: pointer; transition: transform var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.pin-card.s0 { background: var(--sticky-1); rotate: -1deg; }
+.pin-card.s1 { background: var(--sticky-2); rotate: 0.8deg; }
+.pin-card.s2 { background: var(--sticky-3); rotate: -0.6deg; }
+.pin-card.s3 { background: var(--sticky-4); rotate: 0.7deg; }
+.pin-card.s4 { background: var(--sticky-5); rotate: -0.8deg; }
+.pin-card:hover:not([aria-disabled='true']) { transform: translateY(-2px); opacity: 1; }
+.pin-card[aria-pressed='true'] { border-color: var(--sticky-ink); box-shadow: 3px 4px 8px rgb(0 0 0 / 0.35); }
+.pin-card[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+.pin-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pin-text { -webkit-line-clamp: 6; overflow-wrap: anywhere; white-space: pre-wrap; }
+.pin-mark { align-self: flex-end; min-height: 1.1em; font: 700 0.7rem/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
+.cropper { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); align-items: start; margin-bottom: var(--space-3); }
+.crop-controls { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.crop-controls .row { flex-direction: column; align-items: stretch; width: 100%; gap: var(--space-2); }
+.crop-controls button { min-height: 2.25rem; padding-block: 0; }
+.crop-frame { width: 100%; height: auto; border: 2px solid var(--ink); border-radius: var(--radius-sm); cursor: grab; touch-action: none; }
+.crop-frame:active { cursor: grabbing; }
+.crop-frame:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.crop-zoom { display: flex; gap: var(--space-2); align-items: center; }
+.crop-zoom input { flex: 1; }
+@media (max-width: 48rem) {
+  .cropper { grid-template-columns: 9rem minmax(0, 1fr); }
+  .pin-grid { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+  .pin-card { min-height: 6rem; }
+  .page-editor { grid-template: auto auto / minmax(0, 1fr); }
+
+  .pin-picker { min-height: 26rem; }
+  .pin-picker .scroller { min-height: 20rem; }
+}
+.page-left { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding-right: var(--space-2); }
+.page-left > * { flex: none; }
+.field-name { margin: 0 0 var(--space-2); font: 400 var(--text-sm)/1.4 var(--font-ui); }
+.photo-slot { margin-bottom: var(--space-3); }
+.photo-frame { position: relative; width: 11rem; height: 11rem; }
+.photo-frame .photo { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+/* Edit and remove appear over the picture on hover or keyboard focus. */
+.photo-actions { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-3); background: rgb(0 0 0 / 0.5); border-radius: var(--radius-sm); opacity: 0; transition: opacity var(--fast); }
+.photo-frame:hover .photo-actions, .photo-frame:focus-within .photo-actions { opacity: 1; }
+button.photo-button { background: #fff; color: #111; border: 0; }
+.photo-add { display: grid; place-items: center; width: 11rem; height: 11rem; border: 2px dashed var(--line); border-radius: var(--radius-sm); color: var(--pencil); cursor: pointer; }
+.photo-add:hover, .photo-add:focus-within { border-color: var(--ink); color: var(--ink); }
+/* No hover on a touch screen: a strip with both buttons stays along the foot. */
+@media (hover: none) { .photo-actions { inset: auto 0 0 0; padding: var(--space-1); opacity: 1; } }
+.pinned-zone { margin-top: var(--space-3); padding-top: var(--space-3); border-top: var(--border); }
+.pinned-grid { min-height: 8rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.pinned-grid .pin-card { min-height: 5rem; }
+.pinned-grid .pin-text { -webkit-line-clamp: 3; }
+.pinned-grid p { margin: 0; align-self: center; }
+
+/* The saved page, with its download buttons. */
+.page-view { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; max-width: 46rem; margin-inline: auto; }
+.page-view > .pick { align-self: center; }
+.page-view > p { margin: 0 auto; text-align: center; }
+.page-card { display: flex; flex-direction: column; gap: var(--space-4); }
+.page-card-head { display: flex; gap: var(--space-4); align-items: flex-start; }
+.page-card-head > :first-child { flex: none; width: 9rem; height: 9rem; max-height: none; object-fit: cover; border-radius: var(--radius-sm); }
+.page-card-blank { display: grid; place-items: center; background: var(--accent-soft); border: var(--border); font: 700 3rem var(--font-display); }
+.page-card-head h3 { margin: 0 0 var(--space-2); font-size: var(--text-xl); overflow-wrap: anywhere; }
+.page-card-head blockquote { font-size: var(--text-md); }
+.page-card-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--space-3); }
+/* Every note is the same size; a long one scrolls inside its own paper. */
+.page-card-notes .sticky { height: 12rem; overflow-y: auto; white-space: pre-wrap; }
+.bar .save-page, .bar .icon-button { flex: none; }
+.with-icon { display: inline-flex; align-items: center; gap: var(--space-2); }
+.page-actions { padding-top: var(--space-2); }
+@media (max-width: 40rem) { .page-card-head > :first-child { width: 6rem; height: 6rem; } }
+
+/* Keep the status line's space even when empty, so "Saved." appearing does
+   not shrink the pin list above it. */
+.page-editor ~ [role='alert']:empty { display: block; flex: none; min-height: 1.5em; }
+@media (max-width: 48rem) {
+  .page-left { min-height: auto; overflow: visible; padding-right: 0; }
+}
